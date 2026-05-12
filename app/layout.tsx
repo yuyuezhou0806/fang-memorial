@@ -1,8 +1,10 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { MusicPlayer } from "./components/MusicPlayer";
+import { AudioExperience } from "./components/AudioExperience";
 import { UserMenu } from "./components/UserMenu";
 
 const inter = Inter({
@@ -34,7 +36,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const playlistId = process.env.NEXT_PUBLIC_NETEASE_PLAYLIST_ID ?? "";
+  // 扫描 public/audio/ 下的 mp3 (build 时执行)。用户拖文件即可, 无需改代码。
+  // 文件名按字典序排, 想控顺序就改文件名前缀 (01_, 02_ ...)
+  const audioDir = path.join(process.cwd(), "public", "audio");
+  const tracks = fs.existsSync(audioDir)
+    ? fs
+        .readdirSync(audioDir)
+        .filter((f) => /\.(mp3|m4a|aac|ogg|wav)$/i.test(f))
+        .sort()
+        .map((f) => ({
+          src: `/audio/${encodeURIComponent(f)}`,
+          title: f.replace(/\.[^.]+$/, ""),
+        }))
+    : [];
 
   return (
     <html lang="zh-CN" className={`${inter.variable} h-full antialiased`}>
@@ -65,10 +79,10 @@ export default function RootLayout({
           </nav>
         </header>
 
-        {/* 主内容容器,底部留出播放器空间 */}
-        <main className="flex-1 pb-32">{children}</main>
+        {/* 主内容容器 */}
+        <main className="flex-1">{children}</main>
 
-        <MusicPlayer playlistId={playlistId} type={0} />
+        <AudioExperience tracks={tracks} />
       </body>
     </html>
   );

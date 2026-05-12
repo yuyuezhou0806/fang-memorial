@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  /* 怀念基调色板 — 深暖调 */
+  --bg:           #1A1715;   /* 深暖棕主背景 */
+  --bg-elevated:  #2A2422;   /* 卡片背景 (略亮于 bg) */
+  --ink:          #F2EDE5;   /* 暖白主文字 */
+  --ink-soft:     #A89F94;   /* 次级文字 */
+  --line:         #3A322C;   /* 分隔线 */
+  --accent:       #E5A463;   /* 怀念橙 (略提亮以适配深底) */
+  --accent-soft:  #5A4530;   /* 浅橙背景 → 深橙 */
+}
+
+@theme inline {
+  --color-bg:          var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-ink:         var(--ink);
+  --color-ink-soft:    var(--ink-soft);
+  --color-line:        var(--line);
+  --color-accent:      var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-serif: var(--font-noto-serif-sc);
+  --font-sans:  var(--font-inter);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans), "Noto Serif SC", system-ui, -apple-system, "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-feature-settings: "palt";
+}
+
+/* 给标题加宋体倾向 */
+h1, h2, h3, .serif {
+  font-family: var(--font-serif), "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* 花瓣飘落动画 (M4 用) — 柔和 */
+@keyframes flower-drop {
+  0%   { transform: translateY(-40px) rotate(-6deg); opacity: 0; }
+  100% { transform: translateY(0)     rotate(0);     opacity: 1; }
+}
+.animate-flower-drop {
+  animation: flower-drop 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 淡入 — 柔和上浮 */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
